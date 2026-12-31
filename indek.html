@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>a little story about us</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="cloud cloud-one">☁</div>
+    <div class="cloud cloud-two">☁</div>
+    <div class="sparkle">✦</div>
+
+   <section class="screen" id="lockScreen">
+    <div class="window">
+
+        <img src="kucinglove.webp" class="pin-sticker" alt="sticker">
+
+        <h1>
+            a little story
+            <br>
+            about us
+        </h1>
+
+            <p class="intro">
+                i made a little something for you.
+                <br>
+                enter pin to open it ♡
+            </p>
+
+            <div class="pin-dots" id="dots">
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="keypad" id="keypad">
+
+                <button class="key" data-key="1">1</button>
+                <button class="key" data-key="2">2</button>
+                <button class="key" data-key="3">3</button>
+
+                <button class="key" data-key="4">4</button>
+                <button class="key" data-key="5">5</button>
+                <button class="key" data-key="6">6</button>
+
+                <button class="key" data-key="7">7</button>
+                <button class="key" data-key="8">8</button>
+                <button class="key" data-key="9">9</button>
+
+                <button class="key action" data-key="clear">
+                    CLEAR
+                </button>
+
+                <button class="key" data-key="0">0</button>
+
+                <button class="key action" data-key="back">
+                    ⌫
+                </button>
+                <button class="music" id="pinMusicBtn">♫ Play Music</button>            </div>
+
+            <div class="error" id="error"></div>
+
+        </div>
+
+    </section>
+
+
+    <main class="story-screen hidden" id="storyScreen">
+
+        <header class="header">
+
+            <div class="brand">
+                ♡ OUR LITTLE STORY
+            </div>
+
+            <button class="music" id="musicBtn">♫ Play Music</button>
+
+        <audio id="backgroundMusic" loop>
+        <source src="bila-kau-tak-disampingku.mp3" type="audio/mpeg">
+        </audio>
+
+        </header>
+
+
+        <div class="story-heading">
+
+            <h2>OUR TIMELINE</h2>
+
+            <p>
+                every little moment that brought us here ♡
+            </p>
+
+        </div>
+
+
+        <div class="progress">
+            <span id="progress"></span>
+        </div>
+
+
+        <article class="card">
+
+            <div>
+
+                <div class="chapter">
+
+                    <div class="chapter-num" id="num">
+                        CHAPTER 01
+                    </div>
+
+                    <h3 class="chapter-title" id="title">
+                        the day we met
+                    </h3>
+
+                    <div class="chapter-date" id="date">
+                        8 march 2024
+                    </div>
+
+                    <div class="chapter-sub" id="subtitle">
+                        three words that started everything.
+                    </div>
+
+                </div>
+
+
+                <div class="chapter-body" id="body">
+
+                </div>
+
+            </div>
+
+
+            <div class="nav">
+
+                <button id="prev">
+                    ← Previous
+                </button>
+
+                <span class="count" id="count">
+                    1 / 14
+                </span>
+
+                <button class="next" id="next">
+                    Next →
+                </button>
+
+            </div>
+
+        </article>
+
+
+        <footer class="footer">
+            made with love · for tania indah kirana ♡
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>

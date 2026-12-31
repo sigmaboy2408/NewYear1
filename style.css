@@ -1,0 +1,731 @@
+
+/* =========================
+   FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap');
+
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Nunito', sans-serif;
+    color: #64213e;
+    background: linear-gradient(
+        to bottom,
+        #ffb8d2,
+        #f58bb8,
+        #e96c9d
+    );
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   BACKGROUND DECORATION
+========================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            #ffd5e5,
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 60%,
+            #f7a7c5,
+            transparent 35%
+        );
+}
+
+.cloud {
+    position: fixed;
+    z-index: -1;
+
+    color: #ffe7f0;
+    font-size: 80px;
+
+    text-shadow: 0 5px 0 #efb2c9;
+
+    pointer-events: none;
+}
+
+.cloud-one {
+    left: -15px;
+    bottom: 12%;
+}
+
+.cloud-two {
+    right: -18px;
+    bottom: 19%;
+}
+
+.sparkle {
+    position: fixed;
+    z-index: -1;
+
+    color: #fff0f6;
+    font-size: 25px;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0.3;
+        transform: scale(0.7);
+    }
+}
+
+
+/* =========================
+   GENERAL SCREEN
+========================= */
+
+.screen {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================
+   PIN WINDOW
+========================= */
+
+.window {
+    width: 100%;
+    max-width: 700px;
+
+    text-align: center;
+
+    padding: 35px 20px;
+}
+.window {
+    position: relative;
+}
+
+
+/* =========================
+   CHARACTER FRAME
+========================= */
+
+.pixel-frame {
+    width: 120px;
+    height: 120px;
+
+    margin: 0 auto 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #241a2d;
+
+    border: 7px ridge #ffb4d0;
+    outline: 3px solid #a91c53;
+
+    border-radius: 13px;
+
+    box-shadow:
+        0 8px 0 #a91c53,
+        0 14px 25px rgba(156, 36, 86, 0.3);
+}
+
+.cat {
+    font-size: 65px;
+}
+
+
+/* =========================
+   MAIN TITLE
+========================= */
+
+h1 {
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: clamp(20px, 4vw, 34px);
+    line-height: 1.6;
+
+    color: #a8174c;
+
+    text-shadow:
+        3px 3px 0 #fff0f5,
+        -2px -2px 0 #fff0f5,
+        0 6px 0 #f7b1ca;
+
+    margin-bottom: 20px;
+}
+
+.intro {
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #7c2346;
+
+    line-height: 1.8;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   PIN DOTS
+========================= */
+
+.pin-dots {
+    display: flex;
+    justify-content: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+}
+
+.dot {
+    width: 24px;
+    height: 28px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 5px;
+
+    background: #ffeaf2;
+
+    border: 2px solid #b52b60;
+
+    box-shadow: 2px 2px 0 #a91c53;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: #9b174f;
+}
+
+.dot.on {
+    background: #ffeaf2;
+
+    box-shadow: 2px 2px 0 #a91c53;
+}
+
+
+/* =========================
+   KEYPAD
+========================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 68px);
+
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.key {
+    height: 55px;
+
+    border: 3px solid #a51c50;
+
+    border-radius: 9px;
+
+    background: linear-gradient(
+        #fff4f8,
+        #ffc4d9
+    );
+
+    color: #9c1749;
+
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: 17px;
+
+    box-shadow: 0 5px 0 #9f1c50;
+
+    cursor: pointer;
+
+    transition: 0.15s;
+}
+
+.key:hover {
+    background: #ffe1ec;
+}
+
+.key:active {
+    transform: translateY(4px);
+
+    box-shadow: 0 1px 0 #9f1c50;
+}
+
+.key.action {
+    font-family: 'Nunito', sans-serif;
+
+    font-size: 12px;
+
+    font-weight: 900;
+}
+
+
+/* =========================
+   ERROR MESSAGE
+========================= */
+
+.error {
+    height: 25px;
+
+    margin-top: 15px;
+
+    color: #8d1642;
+
+    font-size: 13px;
+
+    font-weight: 800;
+}
+
+
+/* =========================
+   STORY PAGE
+========================= */
+
+.story-screen {
+    min-height: 100vh;
+
+    padding: 20px 15px 45px;
+}
+
+.story-wrap {
+    width: 100%;
+    max-width: 780px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.brand {
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: 10px;
+
+    color: #8d1745;
+
+    text-shadow: 1px 1px #ffe8f1;
+}
+
+.music {
+    border: 2px solid #a51c50;
+
+    background: #ffe8f1;
+
+    color: #9e1749;
+
+    border-radius: 8px;
+
+    padding: 10px 13px;
+
+    font-weight: 900;
+
+    box-shadow: 0 4px 0 #a51c50;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   STORY HEADING
+========================= */
+
+.story-heading {
+    text-align: center;
+
+    margin: 30px 0;
+}
+
+.story-heading h2 {
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: clamp(16px, 3vw, 24px);
+
+    line-height: 1.7;
+
+    color: #a8174c;
+
+    text-shadow: 2px 2px #fff;
+
+    margin-bottom: 12px;
+}
+
+.story-heading p {
+    font-weight: 800;
+
+    color: #7d2348;
+
+    line-height: 1.6;
+}
+
+
+/* =========================
+   PROGRESS BAR
+========================= */
+
+.progress {
+    height: 9px;
+
+    background: #f4bfd1;
+
+    border: 1px solid #a91d53;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    margin-bottom: 18px;
+}
+
+.progress span {
+    display: block;
+
+    height: 100%;
+
+    width: 0;
+
+    background: #d92e69;
+
+    transition: width 0.3s;
+}
+
+
+/* =========================
+   CHAPTER CARD
+========================= */
+
+.card {
+    background: rgba(255, 242, 247, 0.95);
+
+    border: 4px solid #a91d53;
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 9px 0 #a91d53,
+        0 18px 35px rgba(155, 28, 76, 0.25);
+
+    padding: 35px;
+
+    min-height: 420px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+/* =========================
+   CHAPTER TITLE
+========================= */
+
+.chapter {
+    text-align: center;
+}
+
+.chapter-num {
+    display: none;
+}
+
+.chapter-title {
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: clamp(15px, 3vw, 23px);
+
+    line-height: 1.7;
+
+    color: #a8174c;
+
+    margin: 20px 0 12px;
+}
+
+.chapter-date {
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+
+    color: #bd5b7d;
+
+    text-transform: uppercase;
+}
+
+.chapter-sub {
+    font-style: italic;
+
+    font-weight: 700;
+
+    color: #9e5570;
+
+    margin-top: 13px;
+}
+
+
+/* =========================
+   STORY TEXT
+========================= */
+
+.chapter-body {
+    font-size: 16px;
+
+    line-height: 1.9;
+
+    text-align: left;
+
+    color: #63334a;
+
+    margin: 30px 0;
+
+}
+
+.chapter-body p {
+    margin-bottom: 16px;
+}
+
+
+/* =========================
+   NAVIGATION BUTTON
+========================= */
+
+.nav {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.nav button {
+    border: 2px solid #a51c50;
+
+    background: #fff0f5;
+
+    color: #9e1749;
+
+    border-radius: 8px;
+
+    padding: 12px 16px;
+
+    font-weight: 900;
+
+    box-shadow: 0 4px 0 #a51c50;
+
+    cursor: pointer;
+}
+
+.nav button.next {
+    background: #d92e69;
+
+    color: white;
+}
+
+.nav button:active {
+    transform: translateY(3px);
+
+    box-shadow: 0 1px 0 #a51c50;
+}
+
+.nav button:disabled {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+.count {
+    font-family: 'Press Start 2P', monospace;
+
+    font-size: 9px;
+
+    color: #a34c6b;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    text-align: center;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    color: #7e2a4c;
+
+    margin-top: 30px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .keypad {
+        grid-template-columns: repeat(3, 64px);
+    }
+
+    .card {
+        min-height: 470px;
+
+        padding: 24px 20px;
+    }
+
+    .chapter-body {
+        font-size: 15px;
+    }
+
+    .brand {
+        font-size: 8px;
+    }
+
+    .nav button {
+        padding: 11px 12px;
+    }
+
+}
+
+/* =========================
+   LOVE GAME
+========================= */
+
+.love-game {
+    min-height: 80vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 25px;
+    gap: 35px;
+}
+
+.love-game h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(18px, 4vw, 28px);
+    line-height: 1.8;
+    color: #a8174c;
+    text-shadow: 2px 2px #fff;
+}
+
+.love-game p {
+    font-size: 17px;
+    font-weight: 800;
+    color: #7c2346;
+    line-height: 1.8;
+}
+
+.love-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    min-height: 100px;
+}
+
+.love-buttons button {
+    border: 3px solid #a51c50;
+    border-radius: 12px;
+
+    padding: 15px 25px;
+
+    background: #ffe8f1;
+    color: #9e1749;
+
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
+
+    box-shadow: 0 5px 0 #a51c50;
+
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.love-buttons #ofCourseBtn {
+    background: #d92e69;
+    color: white;
+}
+
+.final-heart {
+    font-size: 70px !important;
+    color: #d92e69 !important;
+}
+.game-sticker {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    animation: stickerBounce 1s ease-in-out infinite;
+}
+.pin-sticker {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto 15px;
+}
+#lockScreen .music {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
