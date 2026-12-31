@@ -107,11 +107,11 @@ const chapters = [
     },
     {
         title: "another year, still with you",
-        date: "1 janauary 2027",
+        date: "1 january 2027",
         subtitle: "a new year, a new chapter, and more memories to make together",
         paragraphs: [
             "happy new year, sayang ♡",
-            "selamat datang di tahun yang baru, i don't know what this year will bring us, i don't know where it will take us, but i hope we get to make more memories together, let's make another year worth remembering, i'm so grateful to have you in my life, and i hope we get to stay this way for a long time, i love you sayang, happy new year! ♡"
+            "selamat datang di tahun yang baru, i don't know what this year will bring us, i don't know where it will take us, but i hope we get to make more memories together, let's make another year worth remembering, i'm so grateful to have you in my life, and i hope we get to stay this way for a long time, i love you sayang, happy new year ♡"
     ]
     }
 ];
